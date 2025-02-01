@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "flask-blog"
+version = "0.1.0"
+description = ""
+authors = ["none"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+flask = "2.3.3"
+psycopg = {version = "3.1.18", extras = ["binary"]}
+flask-sqlalchemy = "3.1.1"
+pytz = "^2024.2"
+flask-migrate = "^4.1.0"
+flask-login = "^0.6.3"
+gunicorn = "^23.0.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

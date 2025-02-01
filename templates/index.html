@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}admin page{% endblock %}
+{% block content %}
+<section class="container my-5">
+    <div class="text-center mb-4">
+        <h2>Keisuke based in NY</h2>
+        <p>Latest news and updates</p>
+    </div>
+    <div class="row row-cols-3 g-4">
+        {% for post in posts %}
+        <div class="col">
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/' + post.img_name) }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text">{{ post.body[:10] }}</p>
+                    <p>created-date:{{ post.created_at }}</p>
+                    <a href="/{{ post.id }}/readmore" class="btn btn-primary">read more</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

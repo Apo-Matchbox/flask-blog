@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Admin page{% endblock %}
+{% block content %}
+<section class="container my-5">
+    <div class="text-center mb-4">
+        <h2>Keisuke based in NY</h2>
+        <p>Latest news and updates</p>
+        <a href="/create" class="btn btn-info">Create new post</a>
+        <a href="/logout" class="btn btn-secondary">log-out</a>
+    </div>
+    <div class="row row-cols-3 g-4">
+        {% for post in posts %}
+        <div class="col">
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/' + post.img_name) }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text">{{ post.body[:10] }}</p>
+                    <p>Created date:{{ post.created_at }}</p>
+                    <a href="/{{ post.id }}/update" class="btn btn-success">Modify</a>
+                    <a href="/{{ post.id }}/delete" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
